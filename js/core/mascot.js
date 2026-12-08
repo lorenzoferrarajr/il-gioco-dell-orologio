@@ -1,5 +1,6 @@
 // Tic, il gufo che parla: fumetto in stampatello + voce.
 import * as voice from './voice.js';
+import { LINES } from './lines.js';
 
 export function owlSVG() {
   return `
@@ -44,7 +45,7 @@ export class Mascot {
     this.text = root.querySelector('.bubble p');
     root.querySelector('.owl-btn').addEventListener('click', () => {
       if (this.last) this.say(this.last.text, this.last.opts);
-      else this.say('Ciao! Sono Tic, il gufo!');
+      else this.say(LINES.hello);
     });
   }
 

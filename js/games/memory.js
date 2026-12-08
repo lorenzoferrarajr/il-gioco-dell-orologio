@@ -1,9 +1,9 @@
 // Gioco "Memory": coppie orologio ↔ ora scritta. Le carte con la scritta vengono lette da Tic.
 import { Clock } from '../core/clock.js';
 import { toHM } from '../core/time.js';
-import { timePhrase, timeSentence } from '../core/speech-it.js';
+import { timePhrase } from '../core/speech-it.js';
 import { LEVELS, makeTargets, shuffle, memoryStars } from '../core/questions.js';
-import { PRAISE, pick } from '../core/feedback.js';
+import { LINES, praiseTime } from '../core/lines.js';
 import { lifecycle, levelPicker, showResults } from '../core/game-kit.js';
 
 const GAME_ID = 'memory';
@@ -62,7 +62,7 @@ export default function memory(stage, ctx) {
         matched++;
         sfx.success();
         mascot.cheer();
-        mascot.say(`${pick(PRAISE)} ${timeSentence(h, m)}!`);
+        mascot.say(praiseTime(h, m));
         if (matched === pairs) life.later(finish, 1800);
       } else {
         mistakes++;
@@ -86,7 +86,7 @@ export default function memory(stage, ctx) {
       });
     }
 
-    mascot.say("Trova le coppie: ogni orologio con la sua ora!", { bubble: 'TROVA LE COPPIE!' });
+    mascot.say(LINES.findPairs, { bubble: 'TROVA LE COPPIE!' });
   }
 
   showLevels();

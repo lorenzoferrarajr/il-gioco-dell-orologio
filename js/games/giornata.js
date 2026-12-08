@@ -1,10 +1,9 @@
 // Gioco "La mia giornata": Tic racconta cosa fa e a che ora; si sceglie l'orologio giusto.
 import { Clock } from '../core/clock.js';
 import { normalize, toHM } from '../core/time.js';
-import { timeSentence } from '../core/speech-it.js';
 import { LEVELS, makeChoices, readHint } from '../core/questions.js';
 import { makeDay, atPhrase, sky } from '../core/day.js';
-import { PRAISE, pick } from '../core/feedback.js';
+import { LINES, praiseTime, daySentence } from '../core/lines.js';
 import { lifecycle, levelPicker, progressBar, markProgress, showResults, QUESTIONS_PER_ROUND } from '../core/game-kit.js';
 
 const GAME_ID = 'giornata';
@@ -42,7 +41,7 @@ export default function giornata(stage, ctx) {
 
     const tell = (prefix = '') => {
       const { activity, time } = day[index];
-      return mascot.say(`${prefix}${activity.sentence} ${atPhrase(time)}. Trova l'orologio giusto!`,
+      return mascot.say(`${prefix}${daySentence(activity, time)} ${LINES.findClock}`,
         { bubble: "TROVA L'OROLOGIO GIUSTO!" });
     };
     scene.querySelector('.speak-btn').addEventListener('click', () => tell());
@@ -81,7 +80,7 @@ export default function giornata(stage, ctx) {
           if (firstTry) score++;
           markProgress(stage, index, firstTry ? 'star' : 'done');
           const { h, m } = toHM(target);
-          await Promise.all([mascot.say(`${pick(PRAISE)} ${timeSentence(h, m)}!`), life.wait(1500)]);
+          await Promise.all([mascot.say(praiseTime(h, m)), life.wait(1500)]);
           await life.wait(300);
           if (!life.alive) return;
           index++;
@@ -89,7 +88,7 @@ export default function giornata(stage, ctx) {
           else finish();
         });
       }
-      tell(index === 0 ? 'Ecco la giornata di Tic! ' : '');
+      tell(index === 0 ? LINES.dayIntro + ' ' : '');
     }
 
     function finish() {

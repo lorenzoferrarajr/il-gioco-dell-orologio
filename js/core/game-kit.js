@@ -2,6 +2,7 @@
 import { Clock } from './clock.js';
 import { LEVELS, starsFor } from './questions.js';
 import { confetti } from './feedback.js';
+import { LINES, results } from './lines.js';
 import { addStars, unlockedCount, STICKERS, STARS_PER_STICKER } from './stickers.js';
 
 export const QUESTIONS_PER_ROUND = 5;
@@ -48,7 +49,7 @@ export function levelPicker(stage, { store, mascot }, gameId, onPick) {
   const cards = [...stage.querySelectorAll('.level-card')];
   const clocks = cards.map((card, i) => new Clock(card.querySelector('.mini-clock'), { time: LEVELS[i].example }));
   cards.forEach((card, i) => card.addEventListener('click', () => onPick(LEVELS[i])));
-  mascot.say('Scegli un livello!');
+  mascot.say(LINES.chooseLevel);
   return () => clocks.forEach(c => c.destroy());
 }
 
@@ -90,10 +91,5 @@ export function showResults(stage, { store, mascot, sfx }, { gameId, level, scor
   confetti();
   sfx.success();
   mascot.cheer();
-  const msg = {
-    3: 'Tre stelle! Fantastico, tutte giuste!',
-    2: 'Due stelle! Molto bene!',
-    1: 'Una stella! Ti stai allenando benissimo, riproviamo?',
-  }[stars];
-  mascot.say(sticker ? `${msg} E hai vinto un nuovo adesivo: ${sticker.name}!` : msg);
+  mascot.say(results(stars, sticker));
 }

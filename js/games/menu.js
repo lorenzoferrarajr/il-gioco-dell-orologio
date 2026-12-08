@@ -1,4 +1,7 @@
 // Menu principale: grandi tessere con icona, tocco = la mascotte legge il nome.
+// Sotto, il pulsante "Chi gioca?" per scegliere bimbo/bimba e la voce di Tic.
+import { LINES, getChild } from '../core/lines.js';
+import { VOICES, currentVoice } from '../core/voice.js';
 
 export const GAMES = [
   { id: 'esplora', icon: '🔍', title: 'Esplora', ready: true },
@@ -15,19 +18,25 @@ export default function menu(stage, ctx) {
       <span class="tile-icon">${g.icon}</span>
       <span class="tile-title">${g.title}</span>
       ${g.ready ? '' : '<span class="badge">Presto!</span>'}
-    </button>`).join('')}</div>`;
+    </button>`).join('')}
+    <button class="who-btn" aria-label="Chi gioca? Cambia bimbo o bimba e la voce di Tic">
+      <span class="who-kid">${{ bimbo: '👦', bimba: '👧' }[getChild()] ?? '🙂'}</span>
+      <span>Chi gioca? · voce di ${VOICES.find(v => v.id === currentVoice())?.name ?? ''}</span>
+    </button></div>`;
+
+  stage.querySelector('.who-btn').addEventListener('click', () => { ctx.sfx.pop(); ctx.go('profilo'); });
 
   stage.querySelectorAll('.tile').forEach(btn => btn.addEventListener('click', () => {
     const g = GAMES.find(x => x.id === btn.dataset.id);
     if (g.ready) ctx.go(g.id);
-    else ctx.mascot.say(`${g.title}: questo gioco arriva presto!`, { bubble: 'ARRIVA PRESTO!' });
+    else ctx.mascot.say(LINES.comingSoon, { bubble: 'ARRIVA PRESTO!' });
   }));
 
   if (!ctx.greeted) {
     ctx.greeted = true;
-    ctx.mascot.say('Ciao! Sono Tic, il gufo. Impariamo insieme a leggere l\'orologio! Scegli un gioco.',
+    ctx.mascot.say(LINES.menuGreet,
       { bubble: 'CIAO! SONO TIC!' });
   } else {
-    ctx.mascot.say('Scegli un gioco!');
+    ctx.mascot.say(LINES.chooseGame);
   }
 }

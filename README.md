@@ -10,7 +10,10 @@ Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su Gi
 
 - Il bambino o la bambina **sta imparando a leggere**: ogni consegna è detta a voce dalla mascotte **Tic il gufo**,
   e il fumetto è in STAMPATELLO MAIUSCOLO, con frasi brevi.
-- Voce: **sintesi vocale del dispositivo** (Web Speech API, `it-IT`). Su iPad si sblocca con il pulsante *GIOCA* iniziale.
+- Voce: clip **registrate con Amazon Polly** (engine *generative*), due voci a scelta: **Beatrice** e **Lorenzo**.
+  Se una frase non ha la clip, Tic la dice con la sintesi vocale del dispositivo. Su iPad l'audio si sblocca con il pulsante *GIOCA* iniziale.
+- **Chi gioca?** Al primo avvio (e dal pulsante in fondo al menu) si sceglie bimbo o bimba e la voce di Tic.
+  Bimbo/bimba cambia le lodi: "Bravo!", "Sei bravissimo!" oppure "Brava!", "Sei bravissima!".
 - Colori fissi: lancetta **corta e rossa = ore** (con i numeri delle ore in rosso), lancetta **lunga e blu = minuti**
   (con l'anello dei minuti in blu).
 - Le lancette sono **collegate** come in un orologio vero: girando i minuti avanza anche la lancetta delle ore.
@@ -33,7 +36,7 @@ Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su Gi
 I giochi a quiz hanno 4 livelli (ore, mezz'ore, quarti, 5 minuti) e turni da 5 domande.
 Stella dorata = giusta al primo colpo. Alla fine da 1 a 3 stelle (almeno una sempre), salvate per livello.
 Gli errori non sono puniti: Tic dà un suggerimento su quale lancetta guardare; in "Muovi le lancette",
-al secondo errore compaiono le lancette trasparenti da seguire. Le frasi di lode sono neutre (vanno bene per bambini e bambine).
+al secondo errore compaiono le lancette trasparenti da seguire. Le frasi di lode sono al maschile o al femminile secondo chi gioca.
 
 ## Avvio in locale
 
@@ -56,6 +59,22 @@ node --test tests/   # oppure: npm test
 
 Coprono la logica pura: angoli delle lancette, aggancio e frasi italiane ("le quattro meno un quarto", "è l'una e mezza", …).
 
+## Voci (Amazon Polly)
+
+Tutte le frasi di Tic stanno in `js/core/lines.js`. Ogni testo viene diviso in frasi (`js/core/clips.js`) e ogni frase
+ha una clip MP3 per voce in `assets/voci/<voce>/<id>.mp3`; `assets/voci/frasi.json` elenca le frasi registrate.
+Gli orari sono frasi intere ("Sono le tre e ventisette"), così la voce suona naturale.
+
+Dopo aver aggiunto o cambiato una frase:
+
+```sh
+node tools/genera-voci.mjs --prova     # quante clip mancano, senza chiamare Polly
+node tools/genera-voci.mjs             # genera solo quelle che mancano (profilo AWS: polly-voice-generation)
+node tools/genera-voci.mjs --pulisci   # e cancella quelle non più usate
+```
+
+Un test controlla che ogni frase possibile abbia la sua clip, e che i giochi non scrivano frasi fuori da `lines.js`.
+
 ## Struttura
 
 ```
@@ -70,21 +89,26 @@ js/core/feedback.js   coriandoli e frasi di lode
 js/core/day.js        attività della giornata e frasi "alle sette di sera" (pura, testata)
 js/core/stickers.js   adesivi e salvadanaio delle stelle
 js/core/mascot.js     Tic il gufo: fumetto + voce + animazioni
-js/core/voice.js      sintesi vocale
+js/core/lines.js      tutte le frasi di Tic, lodi al maschile/femminile
+js/core/clips.js      frase → clip audio
+js/core/voice.js      riproduzione delle clip (ripiego: sintesi vocale)
 js/core/sfx.js        effetti sonori (Web Audio)
 js/core/store.js      salvataggio in localStorage
 js/games/*.js         una schermata per gioco
+assets/voci/          clip MP3 delle voci Beatrice e Lorenzo
 tools/serve.py        server di sviluppo senza cache
+tools/genera-voci.mjs genera le clip con Amazon Polly
 ```
 
 ## Pannello genitori
 
 Tenendo premuto l'ingranaggio ⚙️ in alto a destra per 1,5 secondi (un tocco veloce non basta) si apre il pannello:
-scelta della voce italiana e della velocità, effetti sonori on/off, tabella delle stelle per gioco e livello, azzeramento dei progressi.
+scelta della voce (Beatrice o Lorenzo), di bimbo o bimba e della velocità, effetti sonori on/off, tabella delle stelle per gioco e livello, azzeramento dei progressi.
 
 ## Offline
 
 Su https (GitHub Pages) un service worker mette in cache tutto il gioco: dopo la prima apertura funziona anche senza rete.
+Le clip della voce scelta (circa 15 MB) si scaricano in sottofondo dopo l'avvio; cambiando voce si scaricano quelle dell'altra.
 In locale non viene registrato, per non avere problemi di cache durante lo sviluppo.
 Se si aggiunge un file in `js/`, `css/` o `assets/` va aggiunto anche ad `ASSETS` in `sw.js`: `npm test` lo segnala.
 

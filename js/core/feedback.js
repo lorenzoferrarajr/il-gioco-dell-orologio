@@ -1,6 +1,4 @@
-// Coriandoli e frasi di incoraggiamento (neutre: vanno bene per bambini e bambine).
-
-export const PRAISE = ['Evviva!', 'Esatto!', 'Perfetto!', 'Ottimo lavoro!', 'Che forza!', 'Giusto!', 'Fantastico!'];
+// Coriandoli. Le frasi di lode sono in lines.js.
 
 export const pick = (arr, rnd = Math.random) => arr[Math.floor(rnd() * arr.length)];
 

@@ -2,6 +2,7 @@
 import { Clock } from '../core/clock.js';
 import { fromHM, toHM, snap, formatDigital, randomTime } from '../core/time.js';
 import { timeSentence } from '../core/speech-it.js';
+import { LINES } from '../core/lines.js';
 
 const STEPS = [
   { step: 60, label: 'Ore' },
@@ -103,8 +104,7 @@ export default function esplora(stage, { mascot, sfx, store }) {
     refresh();
   }));
 
-  mascot.say(
-    'Muovi le lancette con il dito! La lancetta corta e rossa segna le ore. La lancetta lunga e blu segna i minuti.',
+  mascot.say(LINES.esploraIntro,
     { bubble: 'MUOVI LE LANCETTE CON IL DITO!' });
 
   return () => clock.destroy();

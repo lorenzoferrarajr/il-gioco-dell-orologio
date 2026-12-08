@@ -1,9 +1,9 @@
 // Gioco "Muovi le lancette": Tic dice un orario, il bambino lo mette sull'orologio.
 import { Clock } from '../core/clock.js';
 import { toHM, randomTime } from '../core/time.js';
-import { timePhrase, timeSentence } from '../core/speech-it.js';
+import { timePhrase } from '../core/speech-it.js';
 import { LEVELS, makeTargets, setHint } from '../core/questions.js';
-import { PRAISE, pick } from '../core/feedback.js';
+import { LINES, praiseTime, showMe } from '../core/lines.js';
 import { lifecycle, levelPicker, progressBar, markProgress, showResults, QUESTIONS_PER_ROUND } from '../core/game-kit.js';
 
 const GAME_ID = 'muovi';
@@ -48,7 +48,7 @@ export default function muoviLancette(stage, ctx) {
 
     const instruction = () => {
       const { h, m } = toHM(target);
-      return `Fammi vedere ${timePhrase(h, m)}!`;
+      return showMe(h, m);
     };
 
     stage.querySelector('.speak-btn').addEventListener('click', () => mascot.say(instruction()));
@@ -61,7 +61,7 @@ export default function muoviLancette(stage, ctx) {
         const hint = setHint(target, clock.time);
         if (attempts >= 2) {
           clock.setGhost(target);
-          mascot.say(`${hint} Ti aiuto io: segui le lancette trasparenti!`);
+          mascot.say(`${hint} ${LINES.ghostHelp}`);
         } else {
           mascot.say(hint);
         }
@@ -75,7 +75,7 @@ export default function muoviLancette(stage, ctx) {
       if (firstTry) score++;
       markProgress(stage, index, firstTry ? 'star' : 'done');
       const { h, m } = toHM(target);
-      await Promise.all([mascot.say(`${pick(PRAISE)} ${timeSentence(h, m)}!`), life.wait(1500)]);
+      await Promise.all([mascot.say(praiseTime(h, m)), life.wait(1500)]);
       await life.wait(300);
       if (!life.alive) return;
       index++;

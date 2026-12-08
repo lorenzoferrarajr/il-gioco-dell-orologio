@@ -15,7 +15,9 @@ function walk(dir) {
 test('il service worker mette in cache tutti i file del gioco', () => {
   const sw = readFileSync(join(root, 'sw.js'), 'utf8');
   const listed = new Set([...sw.matchAll(/'\.\/([^']*)'/g)].map(m => m[1]));
-  const missing = ['js', 'css', 'assets'].flatMap(walk).filter(f => !listed.has(f));
+  // Le clip delle voci si mettono in cache a parte (vedi sw.js); frasi.json invece va in ASSETS.
+  const isClip = f => f.startsWith('assets/voci/') && f.endsWith('.mp3');
+  const missing = ['js', 'css', 'assets'].flatMap(walk).filter(f => !isClip(f) && !listed.has(f));
   assert.deepEqual(missing, [], 'aggiungi questi file ad ASSETS in sw.js');
   for (const f of listed) {
     if (f === '') continue;

@@ -10,6 +10,7 @@ import giornata from './games/giornata.js';
 import album from './games/album.js';
 import memory from './games/memory.js';
 import genitori from './games/genitori.js';
+import profilo from './games/profilo.js';
 import { loadSettings, applySettings } from './core/settings.js';
 
 const ROUTES = {
@@ -21,6 +22,7 @@ const ROUTES = {
   memory: { screen: memory, title: 'Memory' },
   album: { screen: album, title: 'Album degli adesivi' },
   genitori: { screen: genitori, title: 'Per i genitori' },
+  profilo: { screen: profilo, title: 'Chi gioca?' },
 };
 
 const stage = document.getElementById('stage');
@@ -75,7 +77,11 @@ document.getElementById('start-btn').addEventListener('click', () => {
   sfx.unlock();
   document.getElementById('start').remove();
   window.addEventListener('hashchange', route);
+  // Primo avvio: prima si sceglie chi gioca e la voce di Tic.
+  if (!loadSettings(store).child && location.hash !== '#/genitori') history.replaceState(null, '', '#/profilo');
   route();
+  // Scarica in sottofondo le frasi della voce scelta, per giocare anche offline.
+  setTimeout(() => voice.prefetch(), 3000);
 }, { once: true });
 
 // iPad: niente zoom con due dita o doppio tocco.

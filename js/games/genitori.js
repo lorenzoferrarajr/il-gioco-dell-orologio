@@ -2,10 +2,10 @@
 import * as voice from '../core/voice.js';
 import { RATES, loadSettings, saveSettings } from '../core/settings.js';
 import { LEVELS } from '../core/questions.js';
+import { LINES } from '../core/lines.js';
+import { timeSentence } from '../core/speech-it.js';
 import { STICKERS, unlockedCount, walletStars } from '../core/stickers.js';
 import { GAMES } from './menu.js';
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 export default function genitori(stage, { store, mascot }) {
   mascot.hush();
@@ -20,13 +20,15 @@ export default function genitori(stage, { store, mascot }) {
       <div class="parents">
         <section class="card">
           <h2>Voce di Tic</h2>
-          <label class="field">Voce
-            <select class="voice-select"></select>
-          </label>
+          <div class="row">${voice.VOICES.map(v => `<button class="chip" data-voice="${v.id}" aria-pressed="${v.id === settings.voice}">${v.name}</button>`).join('')}</div>
+          <div class="row">
+            <button class="chip" data-child="bimbo" aria-pressed="${settings.child === 'bimbo'}">👦 Bimbo</button>
+            <button class="chip" data-child="bimba" aria-pressed="${settings.child === 'bimba'}">👧 Bimba</button>
+          </div>
           <div class="row">${RATES.map(r => `<button class="chip" data-rate="${r.value}" aria-pressed="${r.value === settings.rate}">${r.label}</button>`).join('')}</div>
           <div class="row"><button class="big-btn test-voice">🔊 Prova la voce</button></div>
-          <p class="note">Su iPad si possono scaricare voci migliori in Impostazioni → Accessibilità → Contenuto letto ad alta voce → Voci → Italiano.
-          Le voci "Migliorata" o "Premium" sono molto più naturali.</p>
+          <p class="note">Le voci sono registrate con Amazon Polly. Bimbo o bimba cambia le lodi di Tic ("Bravo!" o "Brava!").
+          Si sceglie anche dal menu, con il pulsante "Chi gioca?".</p>
         </section>
 
         <section class="card">
@@ -61,33 +63,29 @@ export default function genitori(stage, { store, mascot }) {
           </ul>
         </section>
       </div>`;
-    fillVoices();
     bind();
   }
 
-  function fillVoices() {
-    const sel = stage.querySelector('.voice-select');
-    if (!sel) return;
-    const voices = voice.italianVoices();
-    const current = settings.voiceName || '';
-    sel.innerHTML = `<option value="">Automatica${voice.currentVoiceName() && !current ? ' (' + esc(voice.currentVoiceName()) + ')' : ''}</option>`
-      + voices.map(v => `<option value="${esc(v.name)}"${v.name === current ? ' selected' : ''}>${esc(v.name)}</option>`).join('');
-    if (!voices.length) sel.innerHTML += '<option disabled>Nessuna voce italiana trovata</option>';
-  }
-
   function bind() {
-    stage.querySelector('.voice-select').addEventListener('change', e => {
-      settings.voiceName = e.target.value;
+    stage.querySelectorAll('[data-voice]').forEach(b => b.addEventListener('click', () => {
+      settings.voice = b.dataset.voice;
       saveSettings(store, settings);
-      voice.speak('Ciao! Sono Tic, il gufo.');
-    });
+      stage.querySelectorAll('[data-voice]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      voice.speak(LINES.hello);
+      voice.prefetch(settings.voice);
+    }));
+    stage.querySelectorAll('[data-child]').forEach(b => b.addEventListener('click', () => {
+      settings.child = b.dataset.child;
+      saveSettings(store, settings);
+      stage.querySelectorAll('[data-child]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    }));
     stage.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
       settings.rate = +b.dataset.rate;
       saveSettings(store, settings);
       stage.querySelectorAll('[data-rate]').forEach(x => x.setAttribute('aria-pressed', x === b));
-      voice.speak('Sono le tre e mezza.');
+      voice.speak(timeSentence(3, 30));
     }));
-    stage.querySelector('.test-voice').addEventListener('click', () => voice.speak('Ciao! Sono Tic, il gufo. Sono le quattro meno un quarto.'));
+    stage.querySelector('.test-voice').addEventListener('click', () => voice.speak(LINES.voiceTest));
     stage.querySelectorAll('[data-sfx]').forEach(b => b.addEventListener('click', () => {
       settings.sfx = b.dataset.sfx === '1';
       saveSettings(store, settings);
@@ -108,7 +106,5 @@ export default function genitori(stage, { store, mascot }) {
     });
   }
 
-  const offVoices = voice.onVoicesChanged(fillVoices);
   render();
-  return () => offVoices();
 }

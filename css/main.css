@@ -125,10 +125,65 @@ button {
   gap: 10px;
 }
 .tile:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--soft); }
-@media (orientation: portrait) { .menu { grid-template-columns: repeat(2, 1fr); } }
+@media (orientation: portrait) {
+  .menu { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)) auto; align-content: stretch; }
+  .menu .tile { aspect-ratio: auto; max-height: none; height: 100%; }
+}
 .tile-icon { font-size: clamp(3rem, 8vw, 5rem); line-height: 1; }
 .tile-title { font-size: clamp(1.2rem, 2.6vw, 1.8rem); font-weight: 800; }
 .tile.locked { opacity: .55; }
+.who-btn {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 4px 22px 4px 8px;
+  border: 3px solid var(--soft);
+  border-radius: 28px;
+  background: var(--card);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.who-kid { font-size: 2rem; line-height: 1; }
+
+/* "Chi gioca?": bimbo/bimba e voce di Tic */
+#stage[data-screen="profilo"] { overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.profile {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 24px;
+}
+.pick { width: 100%; }
+.pick h2 { margin: 0 0 10px; font-size: clamp(1.4rem, 3vw, 1.9rem); text-align: center; }
+.pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 150px;
+  padding: 12px;
+  border: 5px solid transparent;
+  border-radius: 32px;
+  background: var(--card);
+  box-shadow: 0 8px 0 var(--soft);
+}
+.pick-card:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--soft); }
+.pick-card[aria-pressed="true"] { border-color: var(--accent); background: #FFF8EC; }
+.pick-icon { font-size: clamp(3.5rem, 9vw, 5.5rem); line-height: 1.1; }
+.pick-owl { width: clamp(70px, 12vw, 110px); }
+.pick-owl .owl { width: 100%; height: auto; display: block; }
+.pick-name { font-size: clamp(1.3rem, 2.8vw, 1.8rem); font-weight: 800; }
+.pick-sub { font-size: 1rem; color: #7A6C8C; }
+.profile .done-btn { min-width: 220px; }
+.big-btn:disabled { opacity: .45; }
 .badge {
   position: absolute; top: 14px; right: 14px;
   background: var(--accent);

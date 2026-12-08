@@ -1,9 +1,9 @@
 // Gioco "Che ore sono?": si legge l'orologio e si sceglie tra 3 risposte.
 import { Clock } from '../core/clock.js';
 import { toHM } from '../core/time.js';
-import { timePhrase, timeSentence } from '../core/speech-it.js';
+import { timePhrase } from '../core/speech-it.js';
 import { LEVELS, makeTargets, makeChoices, readHint } from '../core/questions.js';
-import { PRAISE, pick } from '../core/feedback.js';
+import { LINES, praiseTime } from '../core/lines.js';
 import { lifecycle, levelPicker, progressBar, markProgress, showResults, QUESTIONS_PER_ROUND } from '../core/game-kit.js';
 
 const GAME_ID = 'che-ore-sono';
@@ -66,7 +66,7 @@ export default function cheOreSono(stage, ctx) {
           mascot.cheer();
           if (firstTry) score++;
           markProgress(stage, index, firstTry ? 'star' : 'done');
-          await Promise.all([mascot.say(`${pick(PRAISE)} ${timeSentence(h, m)}!`), life.wait(1500)]);
+          await Promise.all([mascot.say(praiseTime(h, m)), life.wait(1500)]);
           await life.wait(300);
           if (!life.alive) return;
           index++;
@@ -75,7 +75,7 @@ export default function cheOreSono(stage, ctx) {
         });
       });
 
-      mascot.say('Che ore sono?');
+      mascot.say(LINES.whatTime);
     }
 
     function finish() {
