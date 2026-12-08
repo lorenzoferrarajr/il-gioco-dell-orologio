@@ -4,7 +4,8 @@ const GAMES = [
   { id: 'esplora', icon: '🔍', title: 'Esplora', ready: true },
   { id: 'che-ore-sono', icon: '❓', title: 'Che ore sono?', ready: true },
   { id: 'muovi', icon: '👆', title: 'Muovi le lancette', ready: true },
-  { id: 'giornata', icon: '☀️', title: 'La mia giornata', ready: false },
+  { id: 'giornata', icon: '☀️', title: 'La giornata di Tic', ready: true },
+  { id: 'album', icon: '🏆', title: 'Album', ready: true },
 ];
 
 export default function menu(stage, ctx) {

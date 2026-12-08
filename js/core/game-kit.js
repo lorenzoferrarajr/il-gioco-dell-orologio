@@ -2,6 +2,7 @@
 import { Clock } from './clock.js';
 import { LEVELS, starsFor } from './questions.js';
 import { confetti } from './feedback.js';
+import { addStars, unlockedCount, STICKERS, STARS_PER_STICKER } from './stickers.js';
 
 export const QUESTIONS_PER_ROUND = 5;
 
@@ -66,9 +67,17 @@ export function markProgress(root, index, state) {
 export function showResults(stage, { store, mascot, sfx }, { gameId, level, score, total, onAgain, onNext, onLevels }) {
   const stars = starsFor(score, total);
   saveStars(store, gameId, level.id, stars);
+  const { total: wallet, newStickers } = addStars(store, stars);
+  const sticker = newStickers.at(-1);
+  const toNext = STARS_PER_STICKER - (wallet % STARS_PER_STICKER);
+  const albumFull = unlockedCount(wallet) >= STICKERS.length;
+  const reward = sticker
+    ? `<div class="new-sticker"><span class="sticker-emoji">${sticker.icon}</span><span>Nuovo adesivo!</span></div>`
+    : albumFull ? '' : `<div class="next-sticker">🎁 ${'<span class="mini on">★</span>'.repeat(STARS_PER_STICKER - toNext)}${'<span class="mini">★</span>'.repeat(toNext)}</div>`;
   stage.innerHTML = `
     <div class="results">
       <div class="big-stars">${starRow(stars, 'big-star')}</div>
+      ${reward}
       <div class="results-actions">
         <button class="big-btn again">🔁 Ancora</button>
         ${onNext ? '<button class="big-btn go next">⏭ Livello dopo</button>' : ''}
@@ -86,5 +95,5 @@ export function showResults(stage, { store, mascot, sfx }, { gameId, level, scor
     2: 'Due stelle! Molto bene!',
     1: 'Una stella! Ti stai allenando benissimo, riproviamo?',
   }[stars];
-  mascot.say(msg);
+  mascot.say(sticker ? `${msg} E hai vinto un nuovo adesivo: ${sticker.name}!` : msg);
 }

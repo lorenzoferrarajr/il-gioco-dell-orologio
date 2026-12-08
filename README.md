@@ -23,7 +23,8 @@ Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su Gi
 | Esplora: muovi le lancette, Tic dice l'ora | ✅ |
 | Che ore sono? (scegli la risposta giusta) | ✅ |
 | Muovi le lancette (metti l'ora che dice Tic) | ✅ |
-| La mia giornata (orari delle attività quotidiane) | in arrivo |
+| La giornata di Tic: Tic racconta cosa fa e a che ora, si sceglie l'orologio giusto | ✅ |
+| Album degli adesivi: uno nuovo ogni 3 stelle guadagnate | ✅ |
 
 I giochi a quiz hanno 4 livelli (ore, mezz'ore, quarti, 5 minuti) e turni da 5 domande.
 Stella dorata = giusta al primo colpo. Alla fine da 1 a 3 stelle (almeno una sempre), salvate per livello.
@@ -33,10 +34,11 @@ al secondo errore compaiono le lancette trasparenti da seguire. Le frasi di lode
 ## Avvio in locale
 
 ```sh
-python3 -m http.server 8000   # oppure: npm start
+python3 tools/serve.py   # oppure: npm start  (porta diversa: python3 tools/serve.py 8123)
 ```
 
 Apri http://localhost:8000. Serve un server: i moduli ES non funzionano aprendo il file con `file://`.
+Il server di sviluppo disattiva la cache, così l'iPad vede subito le modifiche; all'avvio stampa anche l'indirizzo da usare sull'iPad.
 
 **Prova sull'iPad:** con il PC e l'iPad sulla stessa rete Wi-Fi, apri in Safari `http://<IP-del-PC>:8000`.
 Se non senti i suoni, controlla che l'iPad non sia in modalità silenziosa (la voce funziona comunque).
@@ -61,11 +63,14 @@ js/core/clock.js      orologio SVG riutilizzabile, lancette trascinabili
 js/core/questions.js  livelli, domande, risposte sbagliate plausibili, suggerimenti (pura, testata)
 js/core/game-kit.js   pezzi comuni dei quiz: scelta livello, stelline, risultati
 js/core/feedback.js   coriandoli e frasi di lode
+js/core/day.js        attività della giornata e frasi "alle sette di sera" (pura, testata)
+js/core/stickers.js   adesivi e salvadanaio delle stelle
 js/core/mascot.js     Tic il gufo: fumetto + voce + animazioni
 js/core/voice.js      sintesi vocale
 js/core/sfx.js        effetti sonori (Web Audio)
 js/core/store.js      salvataggio in localStorage
 js/games/*.js         una schermata per gioco
+tools/serve.py        server di sviluppo senza cache
 ```
 
 ## Pubblicazione
