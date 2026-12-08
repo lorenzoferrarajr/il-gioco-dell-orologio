@@ -4,10 +4,14 @@ import * as sfx from './core/sfx.js';
 import { store } from './core/store.js';
 import menu from './games/menu.js';
 import esplora from './games/esplora.js';
+import cheOreSono from './games/che-ore-sono.js';
+import muoviLancette from './games/muovi-lancette.js';
 
 const ROUTES = {
   '': { screen: menu, title: "Il gioco dell'orologio" },
   esplora: { screen: esplora, title: 'Esplora' },
+  'che-ore-sono': { screen: cheOreSono, title: 'Che ore sono?' },
+  muovi: { screen: muoviLancette, title: 'Muovi le lancette' },
 };
 
 const stage = document.getElementById('stage');

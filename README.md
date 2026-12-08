@@ -21,9 +21,14 @@ Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su Gi
 | Gioco | Stato |
 |---|---|
 | Esplora: muovi le lancette, Tic dice l'ora | ✅ |
-| Che ore sono? (scegli la risposta giusta) | in arrivo |
-| Muovi le lancette (metti l'ora che dice Tic) | in arrivo |
+| Che ore sono? (scegli la risposta giusta) | ✅ |
+| Muovi le lancette (metti l'ora che dice Tic) | ✅ |
 | La mia giornata (orari delle attività quotidiane) | in arrivo |
+
+I giochi a quiz hanno 4 livelli (ore, mezz'ore, quarti, 5 minuti) e turni da 5 domande.
+Stella dorata = giusta al primo colpo. Alla fine da 1 a 3 stelle (almeno una sempre), salvate per livello.
+Gli errori non sono puniti: Tic dà un suggerimento su quale lancetta guardare; in "Muovi le lancette",
+al secondo errore compaiono le lancette trasparenti da seguire. Le frasi di lode sono neutre (vanno bene per bambini e bambine).
 
 ## Avvio in locale
 
@@ -53,6 +58,9 @@ js/main.js            router (hash) e avvio
 js/core/time.js       logica del tempo (pura, testata)
 js/core/speech-it.js  orario → frase italiana (pura, testata)
 js/core/clock.js      orologio SVG riutilizzabile, lancette trascinabili
+js/core/questions.js  livelli, domande, risposte sbagliate plausibili, suggerimenti (pura, testata)
+js/core/game-kit.js   pezzi comuni dei quiz: scelta livello, stelline, risultati
+js/core/feedback.js   coriandoli e frasi di lode
 js/core/mascot.js     Tic il gufo: fumetto + voce + animazioni
 js/core/voice.js      sintesi vocale
 js/core/sfx.js        effetti sonori (Web Audio)

@@ -31,4 +31,6 @@ function beep(freq, dur, { type = 'sine', gain = 0.15, at = 0 } = {}) {
 
 export const tick = () => beep(1600, 0.035, { type: 'triangle', gain: 0.12 });
 export const pop = () => beep(660, 0.12, { gain: 0.18 });
+/** Suono gentile per "riprova" (niente buzzer). */
+export const oops = () => { beep(392, 0.14, { gain: 0.12 }); beep(330, 0.2, { gain: 0.12, at: 0.12 }); };
 export const success = () => [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.18, { at: i * 0.09 }));

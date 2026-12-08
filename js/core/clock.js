@@ -64,6 +64,10 @@ export class Clock {
       const [x, y] = polar(71, h * 30);
       el('text', { x, y, dy: '0.35em', 'text-anchor': 'middle' }, this.numbers).textContent = h;
     }
+    this.ghost = el('g', { class: 'ghost' }, s);
+    this.ghostHour = el('line', { x1: 0, y1: 0, x2: 0, y2: -46, class: 'ghost-hour' }, this.ghost);
+    this.ghostMinute = el('line', { x1: 0, y1: 0, x2: 0, y2: -86, class: 'ghost-minute' }, this.ghost);
+    this.ghost.style.display = 'none';
     this.hourHand = el('g', { class: 'hand hour' }, s);
     el('line', { x1: 0, y1: 12, x2: 0, y2: -46, class: 'hand-body' }, this.hourHand);
     el('circle', { cx: 0, cy: -46, r: 9, class: 'hand-knob' }, this.hourHand);
@@ -83,6 +87,15 @@ export class Clock {
   }
 
   get time() { return this.t; }
+
+  /** Lancette trasparenti che mostrano dove andare (aiuto). null per nasconderle. */
+  setGhost(total) {
+    if (total == null) { this.ghost.style.display = 'none'; return; }
+    const { hour, minute } = handAngles(total);
+    this.ghostHour.setAttribute('transform', `rotate(${hour})`);
+    this.ghostMinute.setAttribute('transform', `rotate(${minute})`);
+    this.ghost.style.display = '';
+  }
 
   setTime(total, { animate = false } = {}) {
     if (animate) return this.animateTo(total);

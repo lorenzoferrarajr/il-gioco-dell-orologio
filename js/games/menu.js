@@ -2,8 +2,8 @@
 
 const GAMES = [
   { id: 'esplora', icon: '🔍', title: 'Esplora', ready: true },
-  { id: 'che-ore-sono', icon: '❓', title: 'Che ore sono?', ready: false },
-  { id: 'muovi', icon: '👆', title: 'Muovi le lancette', ready: false },
+  { id: 'che-ore-sono', icon: '❓', title: 'Che ore sono?', ready: true },
+  { id: 'muovi', icon: '👆', title: 'Muovi le lancette', ready: true },
   { id: 'giornata', icon: '☀️', title: 'La mia giornata', ready: false },
 ];
 
