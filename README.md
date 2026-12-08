@@ -1,0 +1,66 @@
+# Il gioco dell'orologio
+
+Giochi interattivi per insegnare a un bambino o una bambina di 6 anni a leggere l'orologio analogico.
+Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su GitHub Pages.
+
+## Scelte di progetto
+
+- Il bambino o la bambina **sta imparando a leggere**: ogni consegna è detta a voce dalla mascotte **Tic il gufo**,
+  e il fumetto è in STAMPATELLO MAIUSCOLO, con frasi brevi.
+- Voce: **sintesi vocale del dispositivo** (Web Speech API, `it-IT`). Su iPad si sblocca con il pulsante *GIOCA* iniziale.
+- Colori fissi: lancetta **corta e rossa = ore** (con i numeri delle ore in rosso), lancetta **lunga e blu = minuti**
+  (con l'anello dei minuti in blu).
+- Le lancette sono **collegate** come in un orologio vero: girando i minuti avanza anche la lancetta delle ore.
+
+## Percorso didattico
+
+1. Ore intere → 2. mezz'ore → 3. quarti → 4. cinque minuti → 5. minuto esatto.
+
+## Giochi
+
+| Gioco | Stato |
+|---|---|
+| Esplora: muovi le lancette, Tic dice l'ora | ✅ |
+| Che ore sono? (scegli la risposta giusta) | in arrivo |
+| Muovi le lancette (metti l'ora che dice Tic) | in arrivo |
+| La mia giornata (orari delle attività quotidiane) | in arrivo |
+
+## Avvio in locale
+
+```sh
+python3 -m http.server 8000   # oppure: npm start
+```
+
+Apri http://localhost:8000. Serve un server: i moduli ES non funzionano aprendo il file con `file://`.
+
+**Prova sull'iPad:** con il PC e l'iPad sulla stessa rete Wi-Fi, apri in Safari `http://<IP-del-PC>:8000`.
+Se non senti i suoni, controlla che l'iPad non sia in modalità silenziosa (la voce funziona comunque).
+Per il "tutto schermo": Condividi → *Aggiungi alla schermata Home*.
+
+## Test
+
+```sh
+node --test tests/   # oppure: npm test
+```
+
+Coprono la logica pura: angoli delle lancette, aggancio e frasi italiane ("le quattro meno un quarto", "è l'una e mezza", …).
+
+## Struttura
+
+```
+index.html, manifest.webmanifest, css/main.css
+js/main.js            router (hash) e avvio
+js/core/time.js       logica del tempo (pura, testata)
+js/core/speech-it.js  orario → frase italiana (pura, testata)
+js/core/clock.js      orologio SVG riutilizzabile, lancette trascinabili
+js/core/mascot.js     Tic il gufo: fumetto + voce + animazioni
+js/core/voice.js      sintesi vocale
+js/core/sfx.js        effetti sonori (Web Audio)
+js/core/store.js      salvataggio in localStorage
+js/games/*.js         una schermata per gioco
+```
+
+## Pubblicazione
+
+GitHub → Settings → Pages → *Deploy from a branch* → `main` / root.
+Tutti i percorsi sono relativi, quindi il sito funziona anche sotto `/il-gioco-dell-orologio/`.

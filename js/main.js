@@ -1,0 +1,50 @@
+import { Mascot, owlSVG } from './core/mascot.js';
+import * as voice from './core/voice.js';
+import * as sfx from './core/sfx.js';
+import { store } from './core/store.js';
+import menu from './games/menu.js';
+import esplora from './games/esplora.js';
+
+const ROUTES = {
+  '': { screen: menu, title: "Il gioco dell'orologio" },
+  esplora: { screen: esplora, title: 'Esplora' },
+};
+
+const stage = document.getElementById('stage');
+const title = document.getElementById('title');
+const home = document.getElementById('home');
+const mascot = new Mascot(document.getElementById('mascot'));
+
+const ctx = {
+  mascot, sfx, store, greeted: false,
+  go: id => { location.hash = id ? '#/' + id : '#/'; },
+};
+
+let cleanup = null;
+
+function route() {
+  const name = location.hash.replace('#', '').replace('/', '');
+  const r = ROUTES[name] ?? ROUTES[''];
+  cleanup?.();
+  stage.replaceChildren();
+  stage.dataset.screen = name || 'menu';
+  title.textContent = r.title;
+  home.hidden = r === ROUTES[''];
+  cleanup = r.screen(stage, ctx) ?? null;
+}
+
+home.addEventListener('click', () => { sfx.pop(); ctx.go(''); });
+
+document.getElementById('start-owl').innerHTML = owlSVG();
+document.getElementById('start-btn').addEventListener('click', () => {
+  // Siamo dentro un tocco: è il momento di sbloccare voce e audio su iPad.
+  voice.unlock();
+  sfx.unlock();
+  document.getElementById('start').remove();
+  window.addEventListener('hashchange', route);
+  route();
+}, { once: true });
+
+// iPad: niente zoom con due dita o doppio tocco.
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());

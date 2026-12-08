@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Orologio">
+  <meta name="theme-color" content="#FFF4DF">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="stylesheet" href="./css/main.css">
+  <title>Il gioco dell'orologio</title>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <button id="home" class="icon-btn" aria-label="Torna al menu" hidden>🏠</button>
+      <h1 id="title">Il gioco dell'orologio</h1>
+    </header>
+    <main id="stage"></main>
+    <aside id="mascot"></aside>
+  </div>
+
+  <div id="start" class="overlay">
+    <div class="start-card">
+      <div id="start-owl"></div>
+      <h1>Il gioco dell'orologio</h1>
+      <button id="start-btn" class="big-btn">▶ GIOCA</button>
+    </div>
+  </div>
+</body>
+</html>
