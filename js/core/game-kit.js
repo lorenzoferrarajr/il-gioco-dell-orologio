@@ -64,8 +64,8 @@ export function markProgress(root, index, state) {
 }
 
 /** Schermata finale con stelle, coriandoli e pulsanti. */
-export function showResults(stage, { store, mascot, sfx }, { gameId, level, score, total, onAgain, onNext, onLevels }) {
-  const stars = starsFor(score, total);
+export function showResults(stage, { store, mascot, sfx }, { gameId, level, score, total, stars: fixedStars, onAgain, onNext, onLevels }) {
+  const stars = fixedStars ?? starsFor(score, total);
   saveStars(store, gameId, level.id, stars);
   const { total: wallet, newStickers } = addStars(store, stars);
   const sticker = newStickers.at(-1);

@@ -3,7 +3,7 @@
 // quindi le nuove versioni arrivano al lancio successivo.
 // Aggiungendo file nuovi va aggiornata la lista ASSETS (un test lo controlla).
 
-const CACHE = 'orologio-v1';
+const CACHE = 'orologio-v2';
 
 const ASSETS = [
   './',
@@ -31,6 +31,7 @@ const ASSETS = [
   './js/games/esplora.js',
   './js/games/genitori.js',
   './js/games/giornata.js',
+  './js/games/memory.js',
   './js/games/menu.js',
   './js/games/muovi-lancette.js',
   './js/main.js',

@@ -9,8 +9,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 export default function genitori(stage, { store, mascot }) {
   mascot.hush();
+  mascot.hideBubble();
   const settings = loadSettings(store);
-  const quizGames = GAMES.filter(g => ['che-ore-sono', 'muovi', 'giornata'].includes(g.id));
+  const quizGames = GAMES.filter(g => ['che-ore-sono', 'muovi', 'giornata', 'memory'].includes(g.id));
 
   function render() {
     const stars = store.get('stars', {});

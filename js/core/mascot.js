@@ -63,6 +63,10 @@ export class Mascot {
     });
   }
 
+  hideBubble() {
+    this.bubble.hidden = true;
+  }
+
   hush() {
     this.seq++;
     voice.cancel();

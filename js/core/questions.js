@@ -76,6 +76,13 @@ export function readHint(target, chosen) {
   return 'Le ore sono giuste! Ora guarda la lancetta lunga e blu: segna i minuti.';
 }
 
+/** Memory: pochi errori = 3 stelle (un po' di tentativi a vuoto sono normali). */
+export function memoryStars(pairs, mistakes) {
+  if (mistakes <= Math.floor(pairs / 2)) return 3;
+  if (mistakes <= pairs) return 2;
+  return 1;
+}
+
 /** 5 su 5 = 3 stelle, almeno 3 = 2 stelle, altrimenti 1: si vince sempre qualcosa. */
 export function starsFor(score, total) {
   if (score >= total) return 3;

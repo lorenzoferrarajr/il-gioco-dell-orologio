@@ -27,6 +27,7 @@ Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su Gi
 | Che ore sono? (scegli la risposta giusta) | ✅ |
 | Muovi le lancette (metti l'ora che dice Tic) | ✅ |
 | La giornata di Tic: Tic racconta cosa fa e a che ora, si sceglie l'orologio giusto | ✅ |
+| Memory: coppie orologio ↔ ora scritta (Tic legge le scritte) | ✅ |
 | Album degli adesivi: uno nuovo ogni 3 stelle guadagnate | ✅ |
 
 I giochi a quiz hanno 4 livelli (ore, mezz'ore, quarti, 5 minuti) e turni da 5 domande.

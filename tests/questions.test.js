@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fromHM } from '../js/core/time.js';
-import { LEVELS, makeTargets, makeChoices, swapHands, setHint, readHint, dialNumber, starsFor } from '../js/core/questions.js';
+import { LEVELS, makeTargets, makeChoices, swapHands, setHint, readHint, dialNumber, starsFor, memoryStars } from '../js/core/questions.js';
 
 test('lancette scambiate', () => {
   assert.equal(swapHands(fromHM(3, 0)), fromHM(12, 15));
@@ -46,6 +46,12 @@ test('suggerimenti', () => {
   assert.equal(setHint(fromHM(7, 45), fromHM(8, 45)), "La lancetta corta e rossa deve stare tra il sette e l'otto.");
   assert.match(readHint(fromHM(3, 45), fromHM(4, 45)), /corta e rossa/);
   assert.match(readHint(fromHM(3, 45), fromHM(3, 15)), /lunga e blu/);
+});
+
+test('stelle del memory', () => {
+  assert.equal(memoryStars(4, 2), 3);
+  assert.equal(memoryStars(4, 4), 2);
+  assert.equal(memoryStars(4, 9), 1);
 });
 
 test('stelle: almeno una sempre', () => {

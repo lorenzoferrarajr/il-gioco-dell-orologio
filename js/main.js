@@ -8,6 +8,7 @@ import cheOreSono from './games/che-ore-sono.js';
 import muoviLancette from './games/muovi-lancette.js';
 import giornata from './games/giornata.js';
 import album from './games/album.js';
+import memory from './games/memory.js';
 import genitori from './games/genitori.js';
 import { loadSettings, applySettings } from './core/settings.js';
 
@@ -17,6 +18,7 @@ const ROUTES = {
   'che-ore-sono': { screen: cheOreSono, title: 'Che ore sono?' },
   muovi: { screen: muoviLancette, title: 'Muovi le lancette' },
   giornata: { screen: giornata, title: 'La giornata di Tic' },
+  memory: { screen: memory, title: 'Memory' },
   album: { screen: album, title: 'Album degli adesivi' },
   genitori: { screen: genitori, title: 'Per i genitori' },
 };
