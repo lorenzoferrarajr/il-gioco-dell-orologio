@@ -73,6 +73,17 @@ js/games/*.js         una schermata per gioco
 tools/serve.py        server di sviluppo senza cache
 ```
 
+## Pannello genitori
+
+Tenendo premuto l'ingranaggio ⚙️ in alto a destra per 1,5 secondi (un tocco veloce non basta) si apre il pannello:
+scelta della voce italiana e della velocità, effetti sonori on/off, tabella delle stelle per gioco e livello, azzeramento dei progressi.
+
+## Offline
+
+Su https (GitHub Pages) un service worker mette in cache tutto il gioco: dopo la prima apertura funziona anche senza rete.
+In locale non viene registrato, per non avere problemi di cache durante lo sviluppo.
+Se si aggiunge un file in `js/`, `css/` o `assets/` va aggiunto anche ad `ASSETS` in `sw.js`: `npm test` lo segnala.
+
 ## Pubblicazione
 
 GitHub → Settings → Pages → *Deploy from a branch* → `main` / root.

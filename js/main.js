@@ -8,6 +8,8 @@ import cheOreSono from './games/che-ore-sono.js';
 import muoviLancette from './games/muovi-lancette.js';
 import giornata from './games/giornata.js';
 import album from './games/album.js';
+import genitori from './games/genitori.js';
+import { loadSettings, applySettings } from './core/settings.js';
 
 const ROUTES = {
   '': { screen: menu, title: "Il gioco dell'orologio" },
@@ -16,11 +18,13 @@ const ROUTES = {
   muovi: { screen: muoviLancette, title: 'Muovi le lancette' },
   giornata: { screen: giornata, title: 'La giornata di Tic' },
   album: { screen: album, title: 'Album degli adesivi' },
+  genitori: { screen: genitori, title: 'Per i genitori' },
 };
 
 const stage = document.getElementById('stage');
 const title = document.getElementById('title');
 const home = document.getElementById('home');
+const parents = document.getElementById('parents');
 const mascot = new Mascot(document.getElementById('mascot'));
 
 const ctx = {
@@ -38,10 +42,29 @@ function route() {
   stage.dataset.screen = name || 'menu';
   title.textContent = r.title;
   home.hidden = r === ROUTES[''];
+  parents.hidden = r === ROUTES.genitori;
   cleanup = r.screen(stage, ctx) ?? null;
 }
 
 home.addEventListener('click', () => { sfx.pop(); ctx.go(''); });
+
+applySettings(loadSettings(store));
+
+// Pannello genitori: bisogna tenere premuto l'ingranaggio per 1,5 secondi (un tocco veloce non basta).
+let holdTimer = null;
+const stopHold = () => { clearTimeout(holdTimer); holdTimer = null; parents.classList.remove('holding'); };
+parents.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  parents.classList.add('holding');
+  holdTimer = setTimeout(() => { stopHold(); ctx.go('genitori'); }, 1500);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => parents.addEventListener(ev, stopHold));
+parents.addEventListener('contextmenu', e => e.preventDefault());
+
+// Offline (solo su https, cioè su GitHub Pages: in locale la cache darebbe fastidio durante lo sviluppo).
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
 
 document.getElementById('start-owl').innerHTML = owlSVG();
 document.getElementById('start-btn').addEventListener('click', () => {

@@ -73,7 +73,7 @@ button {
 .icon-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--soft); }
 [hidden] { display: none !important; }
 
-#stage { grid-area: stage; min-height: 0; min-width: 0; padding: 16px; }
+#stage { grid-area: stage; min-height: 0; min-width: 0; padding: 16px; position: relative; }
 
 /* --- pulsanti --- */
 .big-btn {
@@ -311,6 +311,38 @@ button {
 .big-star:nth-child(3) { animation-delay: .5s; }
 @keyframes star-in { from { transform: scale(0) rotate(-90deg); } 70% { transform: scale(1.25); } to { transform: scale(1); } }
 .results-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+/* --- genitori --- */
+.gear { margin-left: auto; position: relative; overflow: hidden; font-size: 1.6rem; opacity: .7; }
+.gear::after {
+  content: "";
+  position: absolute; left: 0; bottom: 0;
+  height: 6px; width: 0;
+  background: var(--minute);
+}
+.gear.holding::after { width: 100%; transition: width 1.5s linear; }
+.gear .hold-hint {
+  position: absolute; right: 74px; top: 50%; transform: translateY(-50%);
+  white-space: nowrap; font-size: .9rem; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.gear { overflow: visible; }
+.gear.holding .hold-hint { opacity: .8; }
+#stage[data-screen="genitori"] { overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.parents { display: flex; flex-direction: column; gap: 18px; max-width: 760px; margin: 0 auto; padding-bottom: 40px;
+  -webkit-user-select: text; user-select: text; }
+.card { background: var(--card); border-radius: 24px; padding: 18px 22px; box-shadow: 0 5px 0 var(--soft); }
+.card h2 { margin: 0 0 12px; font-size: 1.4rem; }
+.card .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+.field select { font: inherit; font-size: 1.1rem; min-height: 52px; border-radius: 14px; border: 3px solid var(--soft); padding: 0 12px; background: #fff; color: var(--ink); }
+.note { font-size: 1rem; opacity: .8; line-height: 1.45; }
+ul.note { padding-left: 1.2em; margin: 0; }
+.progress-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.progress-table th, .progress-table td { padding: 8px 6px; text-align: center; border-bottom: 2px solid var(--bg); }
+.progress-table th:first-child { text-align: left; }
+.progress-table td { color: #FFB648; font-size: 1.2rem; letter-spacing: .05em; }
+.big-btn.danger { background: #F4D2D2; box-shadow: 0 5px 0 #E0A9A9; font-size: 1.1rem; }
 
 /* --- adesivi --- */
 .new-sticker { display: flex; flex-direction: column; align-items: center; font-size: 1.6rem; font-weight: 800; }

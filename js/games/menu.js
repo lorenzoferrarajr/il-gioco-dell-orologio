@@ -1,6 +1,6 @@
 // Menu principale: grandi tessere con icona, tocco = la mascotte legge il nome.
 
-const GAMES = [
+export const GAMES = [
   { id: 'esplora', icon: '🔍', title: 'Esplora', ready: true },
   { id: 'che-ore-sono', icon: '❓', title: 'Che ore sono?', ready: true },
   { id: 'muovi', icon: '👆', title: 'Muovi le lancette', ready: true },

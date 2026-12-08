@@ -2,6 +2,9 @@
 // Nota: su iPad Web Audio rispetta l'interruttore silenzioso.
 
 let ctx = null;
+let enabled = true;
+
+export function setEnabled(on) { enabled = !!on; }
 
 export function unlock() {
   try {
@@ -16,7 +19,7 @@ export function unlock() {
 }
 
 function beep(freq, dur, { type = 'sine', gain = 0.15, at = 0 } = {}) {
-  if (!ctx) return;
+  if (!ctx || !enabled) return;
   const t = ctx.currentTime + at;
   const o = ctx.createOscillator();
   const g = ctx.createGain();
