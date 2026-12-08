@@ -3,6 +3,9 @@
 Giochi interattivi per insegnare a un bambino o una bambina di 6 anni a leggere l'orologio analogico.
 Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su GitHub Pages.
 
+**Gioca:** https://lorenzoferrarajr.github.io/il-gioco-dell-orologio/
+(su iPad: Safari → Condividi → *Aggiungi alla schermata Home* per averlo a tutto schermo e offline).
+
 ## Scelte di progetto
 
 - Il bambino o la bambina **sta imparando a leggere**: ogni consegna è detta a voce dalla mascotte **Tic il gufo**,
