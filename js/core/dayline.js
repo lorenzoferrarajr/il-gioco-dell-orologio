@@ -110,6 +110,17 @@ export function skyHeight(dm, sun) {
   return Math.sin(Math.PI * dayNormalize(t - sun.set) / night);
 }
 
+/**
+ * Il sole è sorto o tramontato andando da "from" avanti di "moved" minuti?
+ * Tornando indietro nel tempo non si dice niente: il sole non tramonta all'indietro.
+ */
+export function sunEvent(from, moved, sun) {
+  if (moved <= 0 || moved >= DAY_MINUTES) return null;
+  const wasDay = isDaytime(from, sun), isDay = isDaytime(from + moved, sun);
+  if (wasDay === isDay) return null;
+  return isDay ? 'sunrise' : 'sunset';
+}
+
 /** La tappa che cade esattamente a quell'ora, se c'è. */
 export const eventAt = dm => EVENTS.find(e => e.time === dayNormalize(Math.round(dm))) ?? null;
 

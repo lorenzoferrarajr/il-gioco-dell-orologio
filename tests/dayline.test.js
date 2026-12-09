@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  dayTimeSentence, format12, clockDelta, sunTimes, isSummerTime, isDaytime, skyHeight, partOf, eventAt, EVENTS,
+  dayTimeSentence, format12, clockDelta, sunTimes, isSummerTime, isDaytime, skyHeight, partOf, eventAt, sunEvent, EVENTS,
 } from '../js/core/dayline.js';
 
 const hm = (h, m) => h * 60 + m;
@@ -58,4 +58,14 @@ test('sole di giorno, luna di notte, alti a metà del loro giro', () => {
   assert.ok(Math.abs(skyHeight(hm(12, 0), sun) - 1) < 1e-9);
   assert.ok(Math.abs(skyHeight(0, sun) - 1) < 1e-9, 'la luna è in alto a mezzanotte');
   assert.ok(skyHeight(hm(7, 0), sun) < 0.01);
+});
+
+test("alba e tramonto solo andando avanti nel tempo", () => {
+  const sun = { rise: hm(7, 25), set: hm(16, 40) };
+  assert.equal(sunEvent(hm(8, 20), hm(7, 0) - hm(8, 20), sun), null, 'dalla scuola indietro alla colazione: niente tramonto');
+  assert.equal(sunEvent(hm(7, 0), hm(1, 20), sun), 'sunrise');
+  assert.equal(sunEvent(hm(12, 30), hm(6, 30), sun), 'sunset');
+  assert.equal(sunEvent(hm(20, 30), hm(11, 30), sun), 'sunrise', 'passando la mezzanotte');
+  assert.equal(sunEvent(hm(12, 0), 30, sun), null, 'resta giorno');
+  assert.equal(sunEvent(hm(12, 0), 1440, sun), null, 'un giorno intero');
 });

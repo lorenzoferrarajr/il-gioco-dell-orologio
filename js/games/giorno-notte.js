@@ -7,7 +7,7 @@ import { LINES, praise } from '../core/lines.js';
 import { lifecycle, progressBar, markProgress, showResults } from '../core/game-kit.js';
 import {
   DAY_MINUTES, EVENTS, PARTS, dayNormalize, partOf, dayTimeSentence, format12, clockDelta,
-  sunTimes, isDaytime, skyHeight, eventAt,
+  sunTimes, isDaytime, skyHeight, eventAt, sunEvent,
 } from '../core/dayline.js';
 
 const GAME_ID = 'giorno-notte';
@@ -58,6 +58,7 @@ function build(stage, ctx, startMode, remount) {
   let day = nowMinutes();       // minuti del giorno mostrati (anche frazionari durante il trascinamento)
   let clockShown = day % 720;   // ultimo tempo visto sull'orologio, per capire quando si passa le 12
   let spoken = day;             // ultimo orario annunciato, per sentire alba e tramonto
+  let moved = 0;                // minuti percorsi da allora: positivi in avanti, negativi all'indietro
   let raf = 0;
   let mode = 'explore';
   let challenge = null;
@@ -103,12 +104,15 @@ function build(stage, ctx, startMode, remount) {
 
   /** Le lancette si sono mosse: la giornata va avanti o indietro dello stesso tanto. */
   function followClock(t) {
-    day = dayNormalize(day + clockDelta(clockShown, t));
+    const d = clockDelta(clockShown, t);
+    moved += d;
+    day = dayNormalize(day + d);
     clockShown = t;
     render();
   }
 
   function setDay(dm) {
+    moved += dm - day; // la linea non fa il giro: da 8:20 a 7:00 si torna indietro
     day = dayNormalize(dm);
     clockShown = day % 720;
     clock.setTime(clockShown);
@@ -135,12 +139,13 @@ function build(stage, ctx, startMode, remount) {
   function announce(extra = '') {
     const sentence = dayTimeSentence(day);
     const parts = [sentence + '.'];
-    const wasDay = isDaytime(spoken, sun), isDay = isDaytime(day, sun);
-    if (wasDay !== isDay) parts.push(isDay ? LINES.sunrise : LINES.sunset);
+    const sunNews = sunEvent(spoken, moved, sun);
+    if (sunNews) parts.push(LINES[sunNews]);
     const ev = eventAt(day);
     if (ev) parts.push(ev.now);
     if (extra) parts.push(extra);
     spoken = day;
+    moved = 0;
     return mascot.say(parts.join(' '), { bubble: ev ? ev.now : sentence + '!' });
   }
 
@@ -288,6 +293,7 @@ function build(stage, ctx, startMode, remount) {
     if (firstTry) c.score++;
     markProgress(side, c.index, firstTry ? 'star' : 'done');
     spoken = day;
+    moved = 0;
     await Promise.all([mascot.say(`${praise()} ${dayTimeSentence(day)}. ${ev.now}`, { bubble: ev.now }), life.wait(1500)]);
     await life.wait(300);
     if (!life.alive || challenge !== c) return;
