@@ -68,4 +68,8 @@ test("alba e tramonto solo andando avanti nel tempo", () => {
   assert.equal(sunEvent(hm(20, 30), hm(11, 30), sun), 'sunrise', 'passando la mezzanotte');
   assert.equal(sunEvent(hm(12, 0), 30, sun), null, 'resta giorno');
   assert.equal(sunEvent(hm(12, 0), 1440, sun), null, 'un giorno intero');
+  assert.equal(sunEvent(hm(6, 0), hm(14, 0), sun), 'sunset', 'dalle 6 alle 20: alba e tramonto, conta il tramonto');
+  assert.equal(sunEvent(hm(15, 0), hm(18, 0), sun), 'sunrise', 'dalle 15 alle 9 del giorno dopo: conta l\'alba');
+  assert.equal(sunEvent(hm(7, 0), 25, sun), 'sunrise', 'proprio all\'alba');
+  assert.equal(sunEvent(hm(7, 25), 30, sun), null, 'partendo dall\'alba non risorge');
 });

@@ -111,14 +111,17 @@ export function skyHeight(dm, sun) {
 }
 
 /**
- * Il sole è sorto o tramontato andando da "from" avanti di "moved" minuti?
- * Tornando indietro nel tempo non si dice niente: il sole non tramonta all'indietro.
+ * Il sole è sorto o tramontato andando da "from" avanti di "moved" minuti? Se li ha passati tutti e due
+ * (dalle 6 alle 20) conta l'ultimo. Tornando indietro nel tempo non si dice niente: il sole non tramonta all'indietro.
  */
 export function sunEvent(from, moved, sun) {
   if (moved <= 0 || moved >= DAY_MINUTES) return null;
-  const wasDay = isDaytime(from, sun), isDay = isDaytime(from + moved, sun);
-  if (wasDay === isDay) return null;
-  return isDay ? 'sunrise' : 'sunset';
+  let last = null, lastAt = 0;
+  for (const [name, t] of [['sunrise', sun.rise], ['sunset', sun.set]]) {
+    const after = dayNormalize(t - from) || DAY_MINUTES; // minuti da "from" al prossimo passaggio
+    if (after <= moved && after > lastAt) { last = name; lastAt = after; }
+  }
+  return last;
 }
 
 /** La tappa che cade esattamente a quell'ora, se c'è. */
