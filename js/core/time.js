@@ -41,11 +41,6 @@ export function pointerAngle(x, y) {
   return (a + 360) % 360;
 }
 
-export function formatDigital(total) {
-  const { h, m } = toHM(total);
-  return `${h}:${String(m).padStart(2, '0')}`;
-}
-
 /** Un orario casuale multiplo di step, diverso da "avoid" se possibile. */
 export function randomTime(step, avoid = -1, rnd = Math.random) {
   const n = CLOCK_MINUTES / step;

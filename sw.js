@@ -6,7 +6,7 @@
 // della voce scelta e qui finiscono in cache. Non cambiano mai: si servono dalla cache senza riscaricarle.
 // Se si rigenerano le clip con un audio diverso, cambiare CACHE.
 
-const CACHE = 'orologio-v3';
+const CACHE = 'orologio-v4';
 
 const ASSETS = [
   './',
@@ -20,6 +20,7 @@ const ASSETS = [
   './js/core/clips.js',
   './js/core/clock.js',
   './js/core/day.js',
+  './js/core/dayline.js',
   './js/core/feedback.js',
   './js/core/game-kit.js',
   './js/core/lines.js',
@@ -37,6 +38,7 @@ const ASSETS = [
   './js/games/esplora.js',
   './js/games/genitori.js',
   './js/games/giornata.js',
+  './js/games/giorno-notte.js',
   './js/games/memory.js',
   './js/games/menu.js',
   './js/games/muovi-lancette.js',

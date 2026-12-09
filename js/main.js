@@ -9,6 +9,7 @@ import muoviLancette from './games/muovi-lancette.js';
 import giornata from './games/giornata.js';
 import album from './games/album.js';
 import memory from './games/memory.js';
+import giornoNotte from './games/giorno-notte.js';
 import genitori from './games/genitori.js';
 import profilo from './games/profilo.js';
 import { loadSettings, applySettings } from './core/settings.js';
@@ -20,6 +21,7 @@ const ROUTES = {
   muovi: { screen: muoviLancette, title: 'Muovi le lancette' },
   giornata: { screen: giornata, title: 'La giornata di Tic' },
   memory: { screen: memory, title: 'Memory' },
+  'giorno-notte': { screen: giornoNotte, title: 'Giorno e notte' },
   album: { screen: album, title: 'Album degli adesivi' },
   genitori: { screen: genitori, title: 'Per i genitori' },
   profilo: { screen: profilo, title: 'Chi gioca?' },

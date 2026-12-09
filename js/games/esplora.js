@@ -1,6 +1,6 @@
 // Gioco libero: si muovono le lancette e Tic dice l'ora.
 import { Clock } from '../core/clock.js';
-import { fromHM, toHM, snap, formatDigital, randomTime } from '../core/time.js';
+import { fromHM, toHM, snap, randomTime } from '../core/time.js';
 import { timeSentence } from '../core/speech-it.js';
 import { LINES } from '../core/lines.js';
 
@@ -15,17 +15,15 @@ const STEPS = [
 const TOGGLES = [
   { key: 'ring', label: 'Numeri dei minuti' },
   { key: 'sweep', label: 'Spicchio blu' },
-  { key: 'digital', label: 'Ora digitale' },
 ];
 
 export default function esplora(stage, { mascot, sfx, store }) {
-  const opts = store.get('esplora', { step: 60, ring: false, sweep: false, digital: false, time: fromHM(3, 0) });
+  const opts = store.get('esplora', { step: 60, ring: false, sweep: false, time: fromHM(3, 0) });
 
   stage.innerHTML = `
     <div class="esplora">
       <div class="clock-area">
         <div class="clock-wrap"></div>
-        <div class="digital" hidden></div>
       </div>
       <div class="controls">
         <div class="row">
@@ -43,7 +41,6 @@ export default function esplora(stage, { mascot, sfx, store }) {
       </div>
     </div>`;
 
-  const digital = stage.querySelector('.digital');
   const save = () => store.set('esplora', opts);
 
   const tell = t => {
@@ -57,19 +54,15 @@ export default function esplora(stage, { mascot, sfx, store }) {
     time: snap(opts.time, opts.step),
     onGrab: () => mascot.hush(),
     onTick: () => sfx.tick(),
-    onInput: t => { digital.textContent = formatDigital(snap(t, opts.step)); },
     onChange: t => {
       opts.time = t;
       save();
-      digital.textContent = formatDigital(t);
       tell(t);
     },
   });
 
   const refresh = () => {
     clock.setOptions({ step: opts.step, showMinuteRing: opts.ring, showSweep: opts.sweep });
-    digital.hidden = !opts.digital;
-    digital.textContent = formatDigital(clock.time);
     stage.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.step === opts.step));
     stage.querySelectorAll('[data-toggle]').forEach(b => b.setAttribute('aria-pressed', !!opts[b.dataset.toggle]));
   };

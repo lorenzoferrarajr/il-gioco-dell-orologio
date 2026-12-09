@@ -65,7 +65,7 @@ export function markProgress(root, index, state) {
 }
 
 /** Schermata finale con stelle, coriandoli e pulsanti. */
-export function showResults(stage, { store, mascot, sfx }, { gameId, level, score, total, stars: fixedStars, onAgain, onNext, onLevels }) {
+export function showResults(stage, { store, mascot, sfx }, { gameId, level, score, total, stars: fixedStars, onAgain, onNext, onLevels, levelsLabel = '🔢 Livelli' }) {
   const stars = fixedStars ?? starsFor(score, total);
   saveStars(store, gameId, level.id, stars);
   const { total: wallet, newStickers } = addStars(store, stars);
@@ -82,7 +82,7 @@ export function showResults(stage, { store, mascot, sfx }, { gameId, level, scor
       <div class="results-actions">
         <button class="big-btn again">🔁 Ancora</button>
         ${onNext ? '<button class="big-btn go next">⏭ Livello dopo</button>' : ''}
-        <button class="big-btn levels-btn">🔢 Livelli</button>
+        <button class="big-btn levels-btn">${levelsLabel}</button>
       </div>
     </div>`;
   stage.querySelector('.again').addEventListener('click', onAgain);

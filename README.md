@@ -30,8 +30,16 @@ Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su Gi
 | Che ore sono? (scegli la risposta giusta) | ✅ |
 | Muovi le lancette (metti l'ora che dice Tic) | ✅ |
 | La giornata di Tic: Tic racconta cosa fa e a che ora, si sceglie l'orologio giusto | ✅ |
+| Giorno e notte: orologio e linea del giorno collegati, con sole, luna e le tappe della giornata | ✅ |
 | Memory: coppie orologio ↔ ora scritta (Tic legge le scritte) | ✅ |
 | Album degli adesivi: uno nuovo ogni 3 stelle guadagnate | ✅ |
+
+**Giorno e notte.** Sotto l'orologio c'è la linea del giorno, da mezzanotte a mezzanotte: girando le lancette
+il cursore scorre (un giro della lancetta corta = 12 ore), e trascinando il dito sulla linea girano le lancette.
+Il sole sta in cielo tra alba e tramonto, calcolati per la data di oggi in Italia (con l'ora legale); di notte c'è la luna.
+Sulla linea ci sono le tappe: colazione 7:00, entrata a scuola 8:20, pranzo a mensa 12:30, uscita 16:20, cena 19:00,
+favola 20:30 (in `js/core/dayline.js`); toccandone una le lancette girano fino a quell'ora.
+Con *Gioca* Tic chiede l'ora di ogni tappa: se le lancette sono giuste ma di 12 ore sbagliate, lo dice.
 
 I giochi a quiz hanno 4 livelli (ore, mezz'ore, quarti, 5 minuti) e turni da 5 domande.
 Stella dorata = giusta al primo colpo. Alla fine da 1 a 3 stelle (almeno una sempre), salvate per livello.
@@ -87,6 +95,7 @@ js/core/questions.js  livelli, domande, risposte sbagliate plausibili, suggerime
 js/core/game-kit.js   pezzi comuni dei quiz: scelta livello, stelline, risultati
 js/core/feedback.js   coriandoli e frasi di lode
 js/core/day.js        attività della giornata e frasi "alle sette di sera" (pura, testata)
+js/core/dayline.js    linea del giorno: tappe, alba e tramonto, "sono le sette di sera" (pura, testata)
 js/core/stickers.js   adesivi e salvadanaio delle stelle
 js/core/mascot.js     Tic il gufo: fumetto + voce + animazioni
 js/core/lines.js      tutte le frasi di Tic, lodi al maschile/femminile

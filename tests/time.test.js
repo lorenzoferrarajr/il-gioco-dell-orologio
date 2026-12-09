@@ -1,12 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toHM, fromHM, handAngles, snap, angleDelta, pointerAngle, formatDigital, randomTime } from '../js/core/time.js';
+import { toHM, fromHM, handAngles, snap, angleDelta, pointerAngle, randomTime } from '../js/core/time.js';
 
 test('conversioni ora', () => {
   assert.deepEqual(toHM(0), { h: 12, m: 0 });
   assert.deepEqual(toHM(fromHM(15, 45)), { h: 3, m: 45 });
   assert.equal(fromHM(12, 0), 0);
-  assert.equal(formatDigital(fromHM(3, 5)), '3:05');
 });
 
 test('le lancette sono collegate', () => {

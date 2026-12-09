@@ -6,6 +6,7 @@ import { timePhrase, timeSentence } from './speech-it.js';
 import { setHint, readHint } from './questions.js';
 import { ACTIVITIES, atPhrase } from './day.js';
 import { STICKERS } from './stickers.js';
+import { EVENTS, dayTimeSentence, allDayTimes } from './dayline.js';
 
 // Chi gioca: cambia le lodi al maschile o al femminile.
 export const CHILDREN = ['bimbo', 'bimba'];
@@ -33,6 +34,10 @@ export const LINES = {
   chooseVoice: 'Adesso scegli la mia voce!',
   voiceSample: 'Ciao! Sono Tic, il gufo. Ti piace la mia voce?',
   voiceTest: 'Ciao! Sono Tic, il gufo. Sono le quattro meno un quarto.',
+  daylineIntro: 'Muovi le lancette, oppure tocca la linea del giorno! Guarda il sole e la luna.',
+  sunrise: 'Sorge il sole: buongiorno!',
+  sunset: 'Il sole tramonta: arriva la luna!',
+  wrongHalf: 'Le lancette sono giuste! Ma è il momento sbagliato del giorno: guarda il sole e la luna. Fai fare un giro intero alla lancetta corta.',
 };
 
 export const NEUTRAL_PRAISE = ['Evviva!', 'Esatto!', 'Perfetto!', 'Ottimo lavoro!', 'Che forza!', 'Giusto!', 'Fantastico!'];
@@ -99,5 +104,7 @@ export function allLines() {
   }
   STICKERS.forEach(s => { out.add(stickerName(s.name)); out.add(`E hai vinto un nuovo adesivo: ${s.name}!`); });
   for (let n = 2; n < STICKERS.length; n++) out.add(albumCount(n));
+  allDayTimes().forEach(t => out.add(dayTimeSentence(t)));
+  EVENTS.forEach(e => { out.add(e.now); out.add(e.ask); });
   return [...out];
 }
