@@ -130,6 +130,7 @@ button {
   .menu .tile { aspect-ratio: auto; max-height: none; height: 100%; }
 }
 .tile-icon { font-size: clamp(3rem, 8vw, 5rem); line-height: 1; }
+.svg-icon { width: 1.1em; height: 1em; display: inline-block; vertical-align: top; }
 .tile-title { font-size: clamp(1.2rem, 2.6vw, 1.8rem); font-weight: 800; }
 .tile.locked { opacity: .55; }
 .who-btn {
