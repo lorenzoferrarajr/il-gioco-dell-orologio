@@ -6,7 +6,7 @@ import { setHint } from '../core/questions.js';
 import { LINES, praise } from '../core/lines.js';
 import { lifecycle, progressBar, markProgress, showResults } from '../core/game-kit.js';
 import {
-  DAY_MINUTES, EVENTS, PARTS, dayNormalize, partOf, dayTimeSentence, format24, clockDelta,
+  DAY_MINUTES, EVENTS, PARTS, dayNormalize, partOf, dayTimeSentence, format12, clockDelta,
   sunTimes, isDaytime, skyHeight, eventAt,
 } from '../core/dayline.js';
 
@@ -76,10 +76,10 @@ function build(stage, ctx, startMode, remount) {
           ${Array.from({ length: 23 }, (_, i) => `<i class="hour-tick${(i + 1) % 6 ? '' : ' major'}" style="left:${pct((i + 1) * 60)}%"></i>`).join('')}
           <div class="cursor"><span class="body"></span><span class="knob"></span></div>
         </div>
-        <div class="hours">${Array.from({ length: 9 }, (_, i) => `<span style="left:${pct(i * 180)}%">${i * 3}</span>`).join('')}</div>
+        <div class="hours">${Array.from({ length: 9 }, (_, i) => `<span style="left:${pct(i * 180)}%">${(i * 3) % 12 || 12}</span>`).join('')}</div>
         <div class="events">${EVENTS.map((e, i) => `
-          <button class="event${i % 2 ? ' low' : ''}" data-id="${e.id}" style="left:${pct(e.time)}%" aria-label="${format24(e.time)}">
-            <span class="event-icon">${e.icon}</span><span class="event-time">${format24(e.time).replace(/^0/, '')}</span>
+          <button class="event${i % 2 ? ' low' : ''}" data-id="${e.id}" style="left:${pct(e.time)}%" aria-label="${dayTimeSentence(e.time)}">
+            <span class="event-icon">${e.icon}</span><span class="event-time">${format12(e.time)}</span>
           </button>`).join('')}</div>
       </div>
     </div>`;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  dayTimeSentence, format24, clockDelta, sunTimes, isSummerTime, isDaytime, skyHeight, partOf, eventAt, EVENTS,
+  dayTimeSentence, format12, clockDelta, sunTimes, isSummerTime, isDaytime, skyHeight, partOf, eventAt, EVENTS,
 } from '../js/core/dayline.js';
 
 const hm = (h, m) => h * 60 + m;
@@ -22,7 +22,9 @@ test('frasi con il momento del giorno, mezzogiorno e mezzanotte', () => {
 });
 
 test('le tappe della giornata', () => {
-  assert.deepEqual(EVENTS.map(e => format24(e.time)), ['07:00', '08:20', '12:30', '16:20', '19:00', '20:30']);
+  assert.deepEqual(EVENTS.map(e => e.time), [420, 500, 750, 980, 1140, 1230]);
+  assert.deepEqual(EVENTS.map(e => format12(e.time)), ['7:00', '8:20', '12:30', '4:20', '7:00', '8:30'], 'come sull\'orologio');
+  assert.equal(format12(30), '12:30', 'mezzanotte e mezza');
   assert.equal(eventAt(hm(12, 30)).id, 'pranzo');
   assert.equal(eventAt(hm(0, 30)), null, 'mezzanotte e mezza non è il pranzo');
   assert.equal(partOf(hm(5, 55)).id, 'notte');

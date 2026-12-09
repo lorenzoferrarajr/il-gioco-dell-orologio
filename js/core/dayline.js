@@ -49,10 +49,10 @@ export function dayTimeSentence(dm) {
   return `${p.startsWith("l'una") ? 'È' : 'Sono'} ${p} ${PART_WORDS[partOf(t).id]}`;
 }
 
-/** "07:05", "16:20" */
-export function format24(dm) {
+/** "4:20" anche il pomeriggio, come sull'orologio: 0:30 e 12:30 sono entrambe "12:30". */
+export function format12(dm) {
   const t = dayNormalize(Math.round(dm));
-  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  return `${Math.floor(t / 60) % 12 || 12}:${String(t % 60).padStart(2, '0')}`;
 }
 
 /**

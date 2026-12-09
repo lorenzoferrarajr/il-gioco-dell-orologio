@@ -37,8 +37,8 @@ Pensato per **iPad** (touch), in HTML + JavaScript senza build, pubblicato su Gi
 **Giorno e notte.** Sotto l'orologio c'è la linea del giorno, da mezzanotte a mezzanotte: girando le lancette
 il cursore scorre (un giro della lancetta corta = 12 ore), e trascinando il dito sulla linea girano le lancette.
 Il sole sta in cielo tra alba e tramonto, calcolati per la data di oggi in Italia (con l'ora legale); di notte c'è la luna.
-Sulla linea ci sono le tappe: colazione 7:00, entrata a scuola 8:20, pranzo a mensa 12:30, uscita 16:20, cena 19:00,
-favola 20:30 (in `js/core/dayline.js`); toccandone una le lancette girano fino a quell'ora.
+Sulla linea (con gli orari scritti a 12 ore, come sull'orologio) ci sono le tappe: colazione 7:00, entrata a scuola 8:20,
+pranzo a mensa 12:30, uscita 16:20, cena 19:00, favola 20:30 (in `js/core/dayline.js`); toccandone una le lancette girano fino a quell'ora.
 Con *Gioca* Tic chiede l'ora di ogni tappa: se le lancette sono giuste ma di 12 ore sbagliate, lo dice.
 
 I giochi a quiz hanno 4 livelli (ore, mezz'ore, quarti, 5 minuti) e turni da 5 domande.
