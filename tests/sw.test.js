@@ -24,3 +24,8 @@ test('il service worker mette in cache tutti i file del gioco', () => {
     assert.doesNotThrow(() => statSync(join(root, f)), `${f} elencato in sw.js ma non esiste`);
   }
 });
+
+test('la versione in sw.js corrisponde ai file del gioco', async () => {
+  const { computeVersion, currentVersion } = await import('../tools/versione.mjs');
+  assert.equal(currentVersion(), computeVersion(), 'hai cambiato dei file del gioco: lancia node tools/versione.mjs');
+});

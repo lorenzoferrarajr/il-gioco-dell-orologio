@@ -103,10 +103,12 @@ js/core/clips.js      frase → clip audio
 js/core/voice.js      riproduzione delle clip (ripiego: sintesi vocale)
 js/core/sfx.js        effetti sonori (Web Audio)
 js/core/store.js      salvataggio in localStorage
+js/core/update.js     aggiornamento automatico (ricarica in un momento tranquillo)
 js/games/*.js         una schermata per gioco
 assets/voci/          clip MP3 delle voci Beatrice e Lorenzo
 tools/serve.py        server di sviluppo senza cache
 tools/genera-voci.mjs genera le clip con Amazon Polly
+tools/versione.mjs    aggiorna l'impronta VERSION in sw.js
 ```
 
 ## Pannello genitori
@@ -114,11 +116,24 @@ tools/genera-voci.mjs genera le clip con Amazon Polly
 Tenendo premuto l'ingranaggio ⚙️ in alto a destra per 1,5 secondi (un tocco veloce non basta) si apre il pannello:
 scelta della voce (Beatrice o Lorenzo), di bimbo o bimba e della velocità, effetti sonori on/off, tabella delle stelle per gioco e livello, azzeramento dei progressi.
 
-## Offline
+## Offline e aggiornamenti
 
 Su https (GitHub Pages) un service worker mette in cache tutto il gioco: dopo la prima apertura funziona anche senza rete.
-Le clip della voce scelta (circa 15 MB) si scaricano in sottofondo dopo l'avvio; cambiando voce si scaricano quelle dell'altra.
-In locale non viene registrato, per non avere problemi di cache durante lo sviluppo.
+Le clip della voce scelta (circa 15 MB) si scaricano in sottofondo dopo l'avvio, in una cache a parte che resta tra una versione e l'altra;
+cambiando voce si scaricano quelle dell'altra.
+
+**Aggiornamento automatico.** In `sw.js` c'è `VERSION`, un'impronta di tutti i file del gioco. Dopo aver cambiato un file:
+
+```sh
+node tools/versione.mjs   # aggiorna VERSION (npm test segnala se manca)
+```
+
+Quando l'app torna in primo piano (e ogni 30 minuti) controlla se `sw.js` è cambiato; se sì scarica la nuova versione intera
+in sottofondo e la pagina si ricarica da sola in un momento tranquillo: subito se l'app è in background o si è sul menu,
+altrimenti al ritorno al menu, per non interrompere una partita. Dopo il ricaricamento sopra *GIOCA* compare "✨ Novità!".
+
+In locale il service worker non viene registrato, per non avere problemi di cache durante lo sviluppo;
+per provarlo aprire `http://localhost:8000/?sw`.
 Se si aggiunge un file in `js/`, `css/` o `assets/` va aggiunto anche ad `ASSETS` in `sw.js`: `npm test` lo segnala.
 
 ## Pubblicazione

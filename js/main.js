@@ -13,6 +13,7 @@ import giornoNotte from './games/giorno-notte.js';
 import genitori from './games/genitori.js';
 import profilo from './games/profilo.js';
 import { loadSettings, applySettings } from './core/settings.js';
+import { setupUpdates, reloadIfSafe, justUpdated } from './core/update.js';
 
 const ROUTES = {
   '': { screen: menu, title: "Il gioco dell'orologio" },
@@ -39,10 +40,13 @@ const ctx = {
 };
 
 let cleanup = null;
+let onMenu = false;
 
 function route() {
   const name = location.hash.replace('#', '').replace('/', '');
   const r = ROUTES[name] ?? ROUTES[''];
+  onMenu = r === ROUTES[''];
+  if (onMenu) reloadIfSafe(); // c'era una nuova versione in attesa: si torna al menu, è il momento buono
   cleanup?.();
   stage.replaceChildren();
   stage.dataset.screen = name || 'menu';
@@ -67,10 +71,13 @@ parents.addEventListener('pointerdown', e => {
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => parents.addEventListener(ev, stopHold));
 parents.addEventListener('contextmenu', e => e.preventDefault());
 
-// Offline (solo su https, cioè su GitHub Pages: in locale la cache darebbe fastidio durante lo sviluppo).
-if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+// Offline e aggiornamenti automatici (solo su https, cioè su GitHub Pages: in locale la cache darebbe
+// fastidio durante lo sviluppo; per provarli in locale aprire http://localhost:8000/?sw).
+const started = () => !document.getElementById('start');
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) {
+  setupUpdates(() => !started() || onMenu);
 }
+if (justUpdated()) document.getElementById('start-btn').insertAdjacentHTML('beforebegin', '<p class="updated">✨ Novità!</p>');
 
 document.getElementById('start-owl').innerHTML = owlSVG();
 document.getElementById('start-btn').addEventListener('click', () => {
