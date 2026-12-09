@@ -544,7 +544,14 @@ ul.note { padding-left: 1.2em; margin: 0; }
 .event-icon { font-size: 1.7rem; line-height: 1.1; }
 .event-time { font-size: .85rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .event:active { transform: translateX(-50%) translateY(3px); box-shadow: 0 1px 0 var(--soft); }
-.event.now { border-color: #3FAF5B; background: #DFF6E5; animation: pop .3s ease-out; }
+.event.now { border-color: #3FAF5B; background: #DFF6E5; animation: event-bounce .5s ease-out; }
+/* Le icone sono centrate con translateX(-50%): le animazioni devono tenerlo, altrimenti l'icona scatta di lato. */
+@keyframes event-bounce {
+  0% { transform: translateX(-50%) scale(1); }
+  40% { transform: translateX(-50%) translateY(-8px) scale(1.18); }
+  70% { transform: translateX(-50%) scale(.96); }
+  100% { transform: translateX(-50%) scale(1); }
+}
 .event.asked { border-color: var(--accent); background: #FFF1D6; }
 .playing .event { pointer-events: none; }
 .playing .event.asked { animation: pulse 1.4s ease-in-out infinite; }
